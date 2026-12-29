@@ -1,0 +1,22 @@
+diff --git a/backend/database/init_db.py b/backend/database/init_db.py
+index 99f07af..86cc05a 100644
+--- a/backend/database/init_db.py
++++ b/backend/database/init_db.py
+@@ -4,6 +4,7 @@ Run with:  python database/init_db.py
+ Safe to re-run - every statement uses CREATE TABLE IF NOT EXISTS.
+ """
+ import os
++import re
+ import sys
+ 
+ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+@@ -17,6 +18,9 @@ def run():
+     with open(SCHEMA_PATH, "r", encoding="utf-8") as f:
+         schema_sql = f.read()
+ 
++    # Strip "-- ..." comments first: some comments contain ";", which would
++    # otherwise cut a CREATE TABLE statement in half.
++    schema_sql = re.sub(r"--[^\n]*", "", schema_sql)
+     statements = [s.strip() for s in schema_sql.split(";") if s.strip()]
+ 
+     conn = get_connection()

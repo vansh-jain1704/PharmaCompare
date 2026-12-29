@@ -1,0 +1,448 @@
+=== before === 
+todo
+0b72f8b PharmaCompare: prescription OCR, medicine matching, safety checks and price comparison
+ M backend/database/init_db.py
+ M backend/requirements.txt
+ M frontend/package-lock.json
+ M start-pharmacompare.bat
+?? backend/database/diagnose_log.txt
+?? backend/database/setup_local_db.sql
+?? backend/database/setup_log.txt
+?? backend/database/start_status.txt
+?? backend/database/update_log.txt
+?? backend/mysql_data/
+?? diagnose_mysql.bat
+?? setup_database.bat
+?? update_repo.bat
+=== 1. save copy of local init_db.py change === 
+        1 file(s) copied.
+=== 2. undo local init_db.py change === 
+=== 3. pull latest main === 
+From https://github.com/vansh-jain1704/PharmaCompare
+ * branch            main       -> FETCH_HEAD
+Updating files: 100% (221/221)Updating files: 100% (221/221), done.
+Updating 0b72f8b..da12be8
+Fast-forward
+ backend/app/__init__.py                            |   15 +
+ backend/app/config.py                              |   43 +
+ backend/app/models/medicine_model.py               |   65 +-
+ backend/app/models/offer_model.py                  |  139 ++
+ backend/app/models/partner_key_model.py            |   91 +
+ backend/app/models/prescription_model.py           |    4 +
+ backend/app/models/price_model.py                  |   21 +-
+ backend/app/models/verification_log_model.py       |   94 +
+ backend/app/routes/data_sources.py                 |   15 +
+ backend/app/routes/feeds.py                        |   38 +
+ backend/app/routes/offers.py                       |   25 +
+ backend/app/routes/prescriptions.py                |  274 ++-
+ backend/app/routes/scan.py                         |   78 +
+ backend/app/routes/stores.py                       |   50 +
+ backend/app/services/cloud_ocr_service.py          |    7 +-
+ backend/app/services/composition.py                |   24 +
+ backend/app/services/data_sources_service.py       |  194 ++
+ backend/app/services/data_validation_service.py    |  126 ++
+ backend/app/services/display_rounding.py           |   19 +
+ backend/app/services/dosage_parser.py              |   18 +-
+ backend/app/services/feed_import_service.py        |  182 ++
+ backend/app/services/image_quality_service.py      |   78 +
+ backend/app/services/instruction_service.py        |  309 +++
+ backend/app/services/manual_entry_service.py       |   75 +
+ backend/app/services/match_status.py               |    5 +
+ backend/app/services/medicine_matching_service.py  |  248 ++-
+ backend/app/services/medicine_safety_service.py    |  160 +-
+ backend/app/services/offer_service.py              |  114 +
+ backend/app/services/partner_feed_service.py       |   97 +
+ backend/app/services/prescription_notes_service.py |   75 +
+ backend/app/services/price_comparison_service.py   |   10 +-
+ backend/app/services/price_provenance_service.py   |  113 +
+ backend/app/services/recommendation_notes.py       |   36 +
+ backend/app/services/report_summary_service.py     |  228 ++
+ backend/app/services/scan_service.py               |   60 +
+ backend/app/services/smart_report_service.py       |  179 +-
+ backend/app/services/store_locator_service.py      |  522 +++++
+ backend/app/services/timeline_service.py           |  124 ++
+ backend/database/import_pharmacy_feed.py           |   71 +
+ backend/database/init_db.py                        |   16 +-
+ backend/database/manage_partner_keys.py            |   64 +
+ backend/database/register_data_sources.py          |   38 +
+ backend/database/schema.sql                        |   58 +
+ backend/database/validate_medicines.py             |   51 +
+ backend/tests/make_frontend_fixture.py             |   23 +
+ backend/tests/make_handwritten_fixture.py          |   45 +
+ backend/tests/test_data_sources.py                 |  136 ++
+ backend/tests/test_data_validation.py              |  260 +++
+ backend/tests/test_handwriting.py                  |   10 +-
+ backend/tests/test_handwritten_prescription.py     |  398 ++++
+ backend/tests/test_image_quality.py                |  169 ++
+ backend/tests/test_instructions_timeline.py        |  418 ++++
+ backend/tests/test_pharmacy_offers.py              |  421 ++++
+ backend/tests/test_picker_and_confirmation.py      |   11 +-
+ .../tests/test_price_sources_and_partner_feed.py   |  427 ++++
+ backend/tests/test_recommendations_compat.py       |  264 +++
+ backend/tests/test_report_summary.py               |  251 +++
+ backend/tests/test_scan.py                         |  187 ++
+ backend/tests/test_store_listing_quality.py        |  460 ++++
+ backend/tests/test_store_locator.py                |  517 +++++
+ backend/tests/test_verification_workflow.py        |  636 ++++++
+ demo/DEMO_GUIDE.md                                 |  139 ++
+ demo/make_demo_pharmacy_feed.py                    |   60 +
+ demo/make_synthetic_prescription.py                |   70 +
+ demo/synthetic_prescription.png                    |  Bin 0 -> 58654 bytes
+ docs/OBJECTIVES_CHECKLIST.md                       |  129 ++
+ docs/PARTNER_FEED_API.md                           |   60 +
+ docs/STORE_FINDER_SETUP.md                         |   94 +
+ frontend/src/App.jsx                               |    4 +
+ frontend/src/api/prescriptionApi.js                |   48 +-
+ frontend/src/components/BuyGenericButton.jsx       |   56 +
+ frontend/src/components/ConfirmWarningsDialog.jsx  |   49 +
+ frontend/src/components/DataSources.jsx            |   84 +
+ frontend/src/components/EnterDetailsDialog.jsx     |   78 +
+ frontend/src/components/MedicineDrawer.jsx         |   33 +-
+ frontend/src/components/MedicinePickerDialog.jsx   |   43 +-
+ frontend/src/components/MedicineResultCard.jsx     |   30 +
+ frontend/src/components/PhotoQualityNotes.jsx      |   27 +
+ frontend/src/components/SiteHeader.jsx             |    2 +
+ .../src/components/results/AlternativesNotes.jsx   |   16 +
+ frontend/src/components/results/DataNotes.jsx      |   17 +
+ frontend/src/components/results/MedicineTable.jsx  |  257 ++-
+ .../src/components/results/MedicineTimeline.jsx    |   71 +
+ frontend/src/components/results/PharmacyOffers.jsx |   47 +
+ .../src/components/results/PrescriptionNotes.jsx   |   32 +
+ frontend/src/components/results/PriceSources.jsx   |   22 +
+ frontend/src/components/results/ReportSummary.jsx  |   49 +
+ frontend/src/components/results/StatusLegend.jsx   |   17 +
+ frontend/src/components/stores/StoreMap.jsx        |   45 +
+ frontend/src/components/stores/StoreResults.jsx    |  101 +
+ frontend/src/components/ui/AvailabilityStatus.jsx  |   44 +-
+ frontend/src/index.css                             |    2 +
+ frontend/src/pages/About.jsx                       |   12 +-
+ frontend/src/pages/Dashboard.jsx                   |    3 +-
+ frontend/src/pages/MedicineSearch.jsx              |   17 +-
+ frontend/src/pages/PrescriptionReport.jsx          |   17 +
+ frontend/src/pages/ScanMedicine.jsx                |  115 +
+ frontend/src/pages/StoreFinder.jsx                 |  153 ++
+ frontend/src/pages/UploadPrescription.jsx          |    3 +
+ frontend/src/styles/analysis.css                   |   10 +
+ frontend/src/styles/buygeneric.css                 |   29 +
+ frontend/src/styles/pages.css                      |    2 +-
+ frontend/src/styles/stores.css                     |   66 +
+ frontend/src/utils/buyGeneric.js                   |  116 +
+ frontend/src/utils/dataNotes.js                    |    4 +
+ frontend/src/utils/decisionTable.js                |   94 +-
+ frontend/src/utils/dosing.js                       |   12 +
+ frontend/src/utils/entryDetails.js                 |   22 +
+ frontend/src/utils/medicineDisplay.js              |    5 +
+ frontend/src/utils/statusMeanings.js               |    8 +
+ frontend/src/utils/stores.js                       |  125 ++
+ frontend/src/utils/summary.js                      |    6 +-
+ frontend/tests/alternatives_notes.test.mjs         |   39 +
+ frontend/tests/analysis.test.mjs                   |   67 +
+ frontend/tests/availability.test.mjs               |   56 +-
+ frontend/tests/buygeneric.test.mjs                 |  317 +++
+ frontend/tests/datasources.test.mjs                |   54 +
+ frontend/tests/entry.js                            |   49 +-
+ frontend/tests/fixtures/analysis.json              | 2269 ++++++++++++++++----
+ frontend/tests/fixtures/handwritten.json           |  740 +++++++
+ frontend/tests/handwriting.test.mjs                |  177 ++
+ frontend/tests/offers.test.mjs                     |   74 +
+ frontend/tests/photo.test.mjs                      |   45 +
+ frontend/tests/picker.test.mjs                     |    7 +-
+ frontend/tests/scan.test.mjs                       |   63 +
+ frontend/tests/sources.test.mjs                    |  167 ++
+ frontend/tests/stores.test.mjs                     |  245 +++
+ frontend/tests/stores_quality.test.mjs             |  205 ++
+ frontend/tests/summary.test.mjs                    |   37 +
+ frontend/tests/timeline.test.mjs                   |  117 +
+ frontend/tests/verification.test.mjs               |  281 +++
+ report/PharmaCompare_Project_Report.docx           |  Bin 0 -> 4470404 bytes
+ report/PharmaCompare_Project_Report.pdf            |  Bin 0 -> 4184928 bytes
+ ...armaCompare_Project_Report_before_humanize.docx |  Bin 0 -> 4532488 bytes
+ ...harmaCompare_Project_Report_before_humanize.pdf |  Bin 0 -> 4331598 bytes
+ report/apply_humanize.py                           |   38 +
+ report/assets/demo_prescription.png                |  Bin 0 -> 58654 bytes
+ report/assets/diagrams/check.png                   |  Bin 0 -> 412093 bytes
+ report/assets/diagrams/fig2_1_project_cycle.png    |  Bin 0 -> 81591 bytes
+ report/assets/diagrams/fig3_1_architecture.png     |  Bin 0 -> 123965 bytes
+ report/assets/diagrams/fig3_2_er_diagram.png       |  Bin 0 -> 351920 bytes
+ report/assets/diagrams/fig3_3_sequence.png         |  Bin 0 -> 146501 bytes
+ report/assets/diagrams/fig3_4_dfd0.png             |  Bin 0 -> 68846 bytes
+ report/assets/diagrams/fig3_5_dfd1.png             |  Bin 0 -> 170424 bytes
+ report/assets/diagrams/fig3_6_flowchart.png        |  Bin 0 -> 197441 bytes
+ report/assets/diagrams/fig3_7_matching.png         |  Bin 0 -> 95479 bytes
+ report/assets/diagrams/fig6_reasons.png            |  Bin 0 -> 61867 bytes
+ report/assets/diagrams/fig_reasons.py              |   26 +
+ report/assets/diagrams/figs2.py                    |  116 +
+ report/assets/diagrams/figs3.py                    |  231 ++
+ report/assets/diagrams/make_figs.py                |  423 ++++
+ report/assets/diagrams/paper_fig1_architecture.png |  Bin 0 -> 141712 bytes
+ report/assets/diagrams/paper_make_figures.py       |  201 ++
+ report/assets/screenshots/a1_landing.png           |  Bin 0 -> 277388 bytes
+ report/assets/screenshots/a2_register.png          |  Bin 0 -> 203988 bytes
+ report/assets/screenshots/a3_login.png             |  Bin 0 -> 186580 bytes
+ report/assets/screenshots/a4_onboarding.png        |  Bin 0 -> 71535 bytes
+ report/assets/screenshots/a5_upload.png            |  Bin 0 -> 123828 bytes
+ report/assets/screenshots/a6_processing.png        |  Bin 0 -> 118907 bytes
+ report/assets/screenshots/b1_report_full.png       |  Bin 0 -> 380137 bytes
+ report/assets/screenshots/b1_report_top.png        |  Bin 0 -> 110340 bytes
+ report/assets/screenshots/c1_table_hdr.png         |  Bin 0 -> 6560 bytes
+ report/assets/screenshots/c2_legend.png            |  Bin 0 -> 14138 bytes
+ report/assets/screenshots/c3_timeline.png          |  Bin 0 -> 5035 bytes
+ report/assets/screenshots/c4_safety.png            |  Bin 0 -> 114769 bytes
+ report/assets/screenshots/c4b_safety.png           |  Bin 0 -> 152842 bytes
+ report/assets/screenshots/d1_drawer_unsettled.png  |  Bin 0 -> 192813 bytes
+ report/assets/screenshots/d2_drawer_matched.png    |  Bin 0 -> 135043 bytes
+ .../screenshots/d2b_drawer_matched_scrolled.png    |  Bin 0 -> 135043 bytes
+ report/assets/screenshots/e1_verify.png            |  Bin 0 -> 226956 bytes
+ report/assets/screenshots/e2_verify_search.png     |  Bin 0 -> 216594 bytes
+ report/assets/screenshots/e3_warning.png           |  Bin 0 -> 185301 bytes
+ report/assets/screenshots/f1_dashboard.png         |  Bin 0 -> 132652 bytes
+ report/assets/screenshots/f2_search.png            |  Bin 0 -> 120930 bytes
+ report/assets/screenshots/f3_scan.png              |  Bin 0 -> 71301 bytes
+ report/assets/screenshots/f4_about.png             |  Bin 0 -> 509554 bytes
+ report/assets/screenshots/f5_history.png           |  Bin 0 -> 58249 bytes
+ report/assets/screenshots/f6_profile.png           |  Bin 0 -> 92694 bytes
+ report/assets/screenshots/g1_summary.png           |  Bin 0 -> 80392 bytes
+ report/assets/screenshots/g2_table.png             |  Bin 0 -> 206949 bytes
+ report/assets/screenshots/g3_timeline.png          |  Bin 0 -> 58409 bytes
+ report/assets/screenshots/h_pdf_p1.png             |  Bin 0 -> 234156 bytes
+ report/assets/screenshots/h_pdf_p2.png             |  Bin 0 -> 288245 bytes
+ report/assets/screenshots/h_pdf_p3.png             |  Bin 0 -> 50264 bytes
+ report/assets/screenshots/i1_datasources.png       |  Bin 0 -> 298720 bytes
+ .../PharmaCompare_Project_Report.docx              |  Bin 0 -> 4475388 bytes
+ .../PharmaCompare_Project_Report.pdf               |  Bin 0 -> 4192510 bytes
+ .../PharmaCompare_Project_Report.docx              |  Bin 0 -> 4475452 bytes
+ .../PharmaCompare_Project_Report.pdf               |  Bin 0 -> 4192512 bytes
+ report/check_toc.py                                |   34 +
+ report/humanize_rewrites.py                        |   56 +
+ .../previous_version_assets/demo_prescription.png  |  Bin 0 -> 91335 bytes
+ .../screenshots/01_landing.png                     |  Bin 0 -> 269843 bytes
+ .../screenshots/02_register.png                    |  Bin 0 -> 207897 bytes
+ .../screenshots/03_login.png                       |  Bin 0 -> 187718 bytes
+ .../screenshots/04_onboarding.png                  |  Bin 0 -> 73258 bytes
+ .../screenshots/07_upload_selected.png             |  Bin 0 -> 127481 bytes
+ .../screenshots/08_upload_processing.png           |  Bin 0 -> 113958 bytes
+ .../screenshots/10_report_top.png                  |  Bin 0 -> 129799 bytes
+ .../screenshots/13_medicine_drawer.png             |  Bin 0 -> 169681 bytes
+ .../screenshots/14_verify_dialog.png               |  Bin 0 -> 186815 bytes
+ .../screenshots/23_dashboard.png                   |  Bin 0 -> 132516 bytes
+ .../screenshots/24_history.png                     |  Bin 0 -> 53061 bytes
+ .../screenshots/25_search_results.png              |  Bin 0 -> 139715 bytes
+ .../screenshots/26_profile.png                     |  Bin 0 -> 99657 bytes
+ .../screenshots/30_pdf_p1.png                      |  Bin 0 -> 239841 bytes
+ .../screenshots/30_pdf_p2.png                      |  Bin 0 -> 205128 bytes
+ .../screenshots/40_safety_top.png                  |  Bin 0 -> 165160 bytes
+ .../screenshots/41_safety_major.png                |  Bin 0 -> 149655 bytes
+ .../screenshots/42_alternatives.png                |  Bin 0 -> 162858 bytes
+ .../screenshots/f1_landing.png                     |  Bin 0 -> 269329 bytes
+ .../screenshots/f2_register.png                    |  Bin 0 -> 202292 bytes
+ .../screenshots/f3_login.png                       |  Bin 0 -> 185385 bytes
+ .../screenshots/f4_onboarding.png                  |  Bin 0 -> 70888 bytes
+ .../screenshots/f5_upload.png                      |  Bin 0 -> 125128 bytes
+ .../screenshots/f6_verify.png                      |  Bin 0 -> 149954 bytes
+ .../screenshots/f7_dashboard.png                   |  Bin 0 -> 126235 bytes
+ .../screenshots/f8_search.png                      |  Bin 0 -> 126793 bytes
+ .../FINAL( This report for reference).pdf          |  Bin 0 -> 1557511 bytes
+ .../Report front .docx                             |  Bin 0 -> 171453 bytes
+ .../sample REPORT CONTENT.docx                     |  Bin 0 -> 8437082 bytes
+ 221 files changed, 17012 insertions(+), 553 deletions(-)
+ create mode 100644 backend/app/models/offer_model.py
+ create mode 100644 backend/app/models/partner_key_model.py
+ create mode 100644 backend/app/models/verification_log_model.py
+ create mode 100644 backend/app/routes/data_sources.py
+ create mode 100644 backend/app/routes/feeds.py
+ create mode 100644 backend/app/routes/offers.py
+ create mode 100644 backend/app/routes/scan.py
+ create mode 100644 backend/app/routes/stores.py
+ create mode 100644 backend/app/services/data_sources_service.py
+ create mode 100644 backend/app/services/data_validation_service.py
+ create mode 100644 backend/app/services/display_rounding.py
+ create mode 100644 backend/app/services/feed_import_service.py
+ create mode 100644 backend/app/services/image_quality_service.py
+ create mode 100644 backend/app/services/instruction_service.py
+ create mode 100644 backend/app/services/manual_entry_service.py
+ create mode 100644 backend/app/services/offer_service.py
+ create mode 100644 backend/app/services/partner_feed_service.py
+ create mode 100644 backend/app/services/prescription_notes_service.py
+ create mode 100644 backend/app/services/price_provenance_service.py
+ create mode 100644 backend/app/services/recommendation_notes.py
+ create mode 100644 backend/app/services/report_summary_service.py
+ create mode 100644 backend/app/services/scan_service.py
+ create mode 100644 backend/app/services/store_locator_service.py
+ create mode 100644 backend/app/services/timeline_service.py
+ create mode 100644 backend/database/import_pharmacy_feed.py
+ create mode 100644 backend/database/manage_partner_keys.py
+ create mode 100644 backend/database/register_data_sources.py
+ create mode 100644 backend/database/validate_medicines.py
+ create mode 100644 backend/tests/make_handwritten_fixture.py
+ create mode 100644 backend/tests/test_data_sources.py
+ create mode 100644 backend/tests/test_data_validation.py
+ create mode 100644 backend/tests/test_handwritten_prescription.py
+ create mode 100644 backend/tests/test_image_quality.py
+ create mode 100644 backend/tests/test_instructions_timeline.py
+ create mode 100644 backend/tests/test_pharmacy_offers.py
+ create mode 100644 backend/tests/test_price_sources_and_partner_feed.py
+ create mode 100644 backend/tests/test_recommendations_compat.py
+ create mode 100644 backend/tests/test_report_summary.py
+ create mode 100644 backend/tests/test_scan.py
+ create mode 100644 backend/tests/test_store_listing_quality.py
+ create mode 100644 backend/tests/test_store_locator.py
+ create mode 100644 backend/tests/test_verification_workflow.py
+ create mode 100644 demo/DEMO_GUIDE.md
+ create mode 100644 demo/make_demo_pharmacy_feed.py
+ create mode 100644 demo/make_synthetic_prescription.py
+ create mode 100644 demo/synthetic_prescription.png
+ create mode 100644 docs/OBJECTIVES_CHECKLIST.md
+ create mode 100644 docs/PARTNER_FEED_API.md
+ create mode 100644 docs/STORE_FINDER_SETUP.md
+ create mode 100644 frontend/src/components/BuyGenericButton.jsx
+ create mode 100644 frontend/src/components/ConfirmWarningsDialog.jsx
+ create mode 100644 frontend/src/components/DataSources.jsx
+ create mode 100644 frontend/src/components/EnterDetailsDialog.jsx
+ create mode 100644 frontend/src/components/MedicineResultCard.jsx
+ create mode 100644 frontend/src/components/PhotoQualityNotes.jsx
+ create mode 100644 frontend/src/components/results/AlternativesNotes.jsx
+ create mode 100644 frontend/src/components/results/DataNotes.jsx
+ create mode 100644 frontend/src/components/results/MedicineTimeline.jsx
+ create mode 100644 frontend/src/components/results/PharmacyOffers.jsx
+ create mode 100644 frontend/src/components/results/PrescriptionNotes.jsx
+ create mode 100644 frontend/src/components/results/PriceSources.jsx
+ create mode 100644 frontend/src/components/results/ReportSummary.jsx
+ create mode 100644 frontend/src/components/results/StatusLegend.jsx
+ create mode 100644 frontend/src/components/stores/StoreMap.jsx
+ create mode 100644 frontend/src/components/stores/StoreResults.jsx
+ create mode 100644 frontend/src/pages/ScanMedicine.jsx
+ create mode 100644 frontend/src/pages/StoreFinder.jsx
+ create mode 100644 frontend/src/styles/buygeneric.css
+ create mode 100644 frontend/src/styles/stores.css
+ create mode 100644 frontend/src/utils/buyGeneric.js
+ create mode 100644 frontend/src/utils/dataNotes.js
+ create mode 100644 frontend/src/utils/dosing.js
+ create mode 100644 frontend/src/utils/entryDetails.js
+ create mode 100644 frontend/src/utils/statusMeanings.js
+ create mode 100644 frontend/src/utils/stores.js
+ create mode 100644 frontend/tests/alternatives_notes.test.mjs
+ create mode 100644 frontend/tests/buygeneric.test.mjs
+ create mode 100644 frontend/tests/datasources.test.mjs
+ create mode 100644 frontend/tests/fixtures/handwritten.json
+ create mode 100644 frontend/tests/handwriting.test.mjs
+ create mode 100644 frontend/tests/offers.test.mjs
+ create mode 100644 frontend/tests/photo.test.mjs
+ create mode 100644 frontend/tests/scan.test.mjs
+ create mode 100644 frontend/tests/sources.test.mjs
+ create mode 100644 frontend/tests/stores.test.mjs
+ create mode 100644 frontend/tests/stores_quality.test.mjs
+ create mode 100644 frontend/tests/summary.test.mjs
+ create mode 100644 frontend/tests/timeline.test.mjs
+ create mode 100644 frontend/tests/verification.test.mjs
+ create mode 100644 report/PharmaCompare_Project_Report.docx
+ create mode 100644 report/PharmaCompare_Project_Report.pdf
+ create mode 100644 report/PharmaCompare_Project_Report_before_humanize.docx
+ create mode 100644 report/PharmaCompare_Project_Report_before_humanize.pdf
+ create mode 100644 report/apply_humanize.py
+ create mode 100644 report/assets/demo_prescription.png
+ create mode 100644 report/assets/diagrams/check.png
+ create mode 100644 report/assets/diagrams/fig2_1_project_cycle.png
+ create mode 100644 report/assets/diagrams/fig3_1_architecture.png
+ create mode 100644 report/assets/diagrams/fig3_2_er_diagram.png
+ create mode 100644 report/assets/diagrams/fig3_3_sequence.png
+ create mode 100644 report/assets/diagrams/fig3_4_dfd0.png
+ create mode 100644 report/assets/diagrams/fig3_5_dfd1.png
+ create mode 100644 report/assets/diagrams/fig3_6_flowchart.png
+ create mode 100644 report/assets/diagrams/fig3_7_matching.png
+ create mode 100644 report/assets/diagrams/fig6_reasons.png
+ create mode 100644 report/assets/diagrams/fig_reasons.py
+ create mode 100644 report/assets/diagrams/figs2.py
+ create mode 100644 report/assets/diagrams/figs3.py
+ create mode 100644 report/assets/diagrams/make_figs.py
+ create mode 100644 report/assets/diagrams/paper_fig1_architecture.png
+ create mode 100644 report/assets/diagrams/paper_make_figures.py
+ create mode 100644 report/assets/screenshots/a1_landing.png
+ create mode 100644 report/assets/screenshots/a2_register.png
+ create mode 100644 report/assets/screenshots/a3_login.png
+ create mode 100644 report/assets/screenshots/a4_onboarding.png
+ create mode 100644 report/assets/screenshots/a5_upload.png
+ create mode 100644 report/assets/screenshots/a6_processing.png
+ create mode 100644 report/assets/screenshots/b1_report_full.png
+ create mode 100644 report/assets/screenshots/b1_report_top.png
+ create mode 100644 report/assets/screenshots/c1_table_hdr.png
+ create mode 100644 report/assets/screenshots/c2_legend.png
+ create mode 100644 report/assets/screenshots/c3_timeline.png
+ create mode 100644 report/assets/screenshots/c4_safety.png
+ create mode 100644 report/assets/screenshots/c4b_safety.png
+ create mode 100644 report/assets/screenshots/d1_drawer_unsettled.png
+ create mode 100644 report/assets/screenshots/d2_drawer_matched.png
+ create mode 100644 report/assets/screenshots/d2b_drawer_matched_scrolled.png
+ create mode 100644 report/assets/screenshots/e1_verify.png
+ create mode 100644 report/assets/screenshots/e2_verify_search.png
+ create mode 100644 report/assets/screenshots/e3_warning.png
+ create mode 100644 report/assets/screenshots/f1_dashboard.png
+ create mode 100644 report/assets/screenshots/f2_search.png
+ create mode 100644 report/assets/screenshots/f3_scan.png
+ create mode 100644 report/assets/screenshots/f4_about.png
+ create mode 100644 report/assets/screenshots/f5_history.png
+ create mode 100644 report/assets/screenshots/f6_profile.png
+ create mode 100644 report/assets/screenshots/g1_summary.png
+ create mode 100644 report/assets/screenshots/g2_table.png
+ create mode 100644 report/assets/screenshots/g3_timeline.png
+ create mode 100644 report/assets/screenshots/h_pdf_p1.png
+ create mode 100644 report/assets/screenshots/h_pdf_p2.png
+ create mode 100644 report/assets/screenshots/h_pdf_p3.png
+ create mode 100644 report/assets/screenshots/i1_datasources.png
+ create mode 100644 report/backup_before_formatting_pass/PharmaCompare_Project_Report.docx
+ create mode 100644 report/backup_before_formatting_pass/PharmaCompare_Project_Report.pdf
+ create mode 100644 report/backup_updated2_before_layout_pass/PharmaCompare_Project_Report.docx
+ create mode 100644 report/backup_updated2_before_layout_pass/PharmaCompare_Project_Report.pdf
+ create mode 100644 report/check_toc.py
+ create mode 100644 report/humanize_rewrites.py
+ create mode 100644 report/previous_version_assets/demo_prescription.png
+ create mode 100644 report/previous_version_assets/screenshots/01_landing.png
+ create mode 100644 report/previous_version_assets/screenshots/02_register.png
+ create mode 100644 report/previous_version_assets/screenshots/03_login.png
+ create mode 100644 report/previous_version_assets/screenshots/04_onboarding.png
+ create mode 100644 report/previous_version_assets/screenshots/07_upload_selected.png
+ create mode 100644 report/previous_version_assets/screenshots/08_upload_processing.png
+ create mode 100644 report/previous_version_assets/screenshots/10_report_top.png
+ create mode 100644 report/previous_version_assets/screenshots/13_medicine_drawer.png
+ create mode 100644 report/previous_version_assets/screenshots/14_verify_dialog.png
+ create mode 100644 report/previous_version_assets/screenshots/23_dashboard.png
+ create mode 100644 report/previous_version_assets/screenshots/24_history.png
+ create mode 100644 report/previous_version_assets/screenshots/25_search_results.png
+ create mode 100644 report/previous_version_assets/screenshots/26_profile.png
+ create mode 100644 report/previous_version_assets/screenshots/30_pdf_p1.png
+ create mode 100644 report/previous_version_assets/screenshots/30_pdf_p2.png
+ create mode 100644 report/previous_version_assets/screenshots/40_safety_top.png
+ create mode 100644 report/previous_version_assets/screenshots/41_safety_major.png
+ create mode 100644 report/previous_version_assets/screenshots/42_alternatives.png
+ create mode 100644 report/previous_version_assets/screenshots/f1_landing.png
+ create mode 100644 report/previous_version_assets/screenshots/f2_register.png
+ create mode 100644 report/previous_version_assets/screenshots/f3_login.png
+ create mode 100644 report/previous_version_assets/screenshots/f4_onboarding.png
+ create mode 100644 report/previous_version_assets/screenshots/f5_upload.png
+ create mode 100644 report/previous_version_assets/screenshots/f6_verify.png
+ create mode 100644 report/previous_version_assets/screenshots/f7_dashboard.png
+ create mode 100644 report/previous_version_assets/screenshots/f8_search.png
+ create mode 100644 report_format_extracted/Final Year Project Report(2026)/FINAL( This report for reference).pdf
+ create mode 100644 report_format_extracted/Final Year Project Report(2026)/Report front .docx
+ create mode 100644 report_format_extracted/Final Year Project Report(2026)/sample REPORT CONTENT.docx
+From https://github.com/vansh-jain1704/PharmaCompare
+   0b72f8b..da12be8  main       -> main
+=== after === 
+todo
+da12be8 added price comparism and tracking
+0b72f8b PharmaCompare: prescription OCR, medicine matching, safety checks and price comparison
+ M backend/requirements.txt
+ M frontend/package-lock.json
+ M start-pharmacompare.bat
+?? backend/database/diagnose_log.txt
+?? backend/database/init_db_local_fix.patch
+?? backend/database/init_db_local_fix.py.bak
+?? backend/database/setup_local_db.sql
+?? backend/database/setup_log.txt
+?? backend/database/start_status.txt
+?? backend/database/update_log.txt
+?? backend/mysql_data/
+?? diagnose_mysql.bat
+?? setup_database.bat
+?? update_repo.bat
+PULL OK 
+done 

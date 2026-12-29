@@ -1,0 +1,27 @@
+starting 
+SUCCESS: The process with PID 12936 (child process of PID 15208) has been terminated.
+SUCCESS: The process with PID 15208 (child process of PID 17256) has been terminated.
+SUCCESS: The process with PID 17256 (child process of PID 13260) has been terminated.
+{
+  "connected": true,
+  "tables": [
+    "ai_analysis",
+    "data_sources",
+    "drug_interactions",
+    "generic_recommendations",
+    "medicines",
+    "ocr_results",
+    "partner_keys",
+    "pharmacies",
+    "pharmacy_offers",
+    "prescription_medicines",
+    "prescriptions",
+    "price_comparison",
+    "safety_findings",
+    "smart_health_report",
+    "system_logs",
+    "users"
+  ]
+}
+ 
+checked 
