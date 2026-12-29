@@ -1,0 +1,110 @@
+users: 1
+recent prescriptions: 3
+
+=== prescription 3 2026-10-20 20:08:37 status: processed type: None
+image: C:\PharmaCompare\backend\uploads\prescriptions\1\8e29ea65d3da4dc08c408027741415d4.jpeg exists: True
+OCR conf: 0.45
+OCR text:
+MEDICAL ADVISE :
+Ja: _JrT 45;
+Knlwi e (~o6
+~goc4|
+SGel ccl Kvwg 0-4-00
+30
+0-Ait 60 k F
+Onle w & week Kvoedte
+Kmogn: Kt
+Xzod4
+Pm D
+7 K48
+Fxllext trrqual moxtorird
+SignalRie € Riekeen ASES Patil MD
+Consullant General Medone
+Signature of KMC Superintendent of Regn: No: 91823
+SBMJ Hospital 
+Prescription_Medicines rows: 10
+{'pm_id': '21', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Ja: _JrT 45;', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '22', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Knlwi e (~o6', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '23', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': '~goc4|', 'match_confidence': '0.6667', 'match_status': 'needs_verification', 'match_options': '{"kind": "closest_guesses", "candidates": [{"form": "Syrup", "score": 0.6667, "r'}
+{'pm_id': '24', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'SGel ccl Kvwg 0-4-00', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '25', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': '0-Ait 60 k F', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '26', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Onle w & week Kvoedte', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '27', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Kmogn: Kt', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '28', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Xzod4', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '29', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Fxllext trrqual moxtorird', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '30', 'prescription_id': '3', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Consullant General Medone', 'match_confidence': '0.5714', 'match_status': 'needs_verification', 'match_options': '{"kind": "closest_guesses", "candidates": [{"form": "Tablet", "score": 0.5714, "'}
+Price_Comparison rows: 0
+
+=== prescription 2 2026-10-20 20:06:16 status: processed type: None
+image: C:\PharmaCompare\backend\uploads\prescriptions\1\dd14d41c71294bf09285988db2ef8322.jpeg exists: True
+OCR conf: 0.45
+OCR text:
+MEDICAL ADVISE :
+Ja: _JrT 45;
+Knlwi e (~o6
+~goc4|
+SGel ccl Kvwg 0-4-00
+30
+0-Ait 60 k F
+Onle w & week Kvoedte
+Kmogn: Kt
+Xzod4
+Pm D
+7 K48
+Fxllext trrqual moxtorird
+SignalRie € Riekeen ASES Patil MD
+Consullant General Medone
+Signature of KMC Superintendent of Regn: No: 91823
+SBMJ Hospital 
+Prescription_Medicines rows: 10
+{'pm_id': '11', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Ja: _JrT 45;', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '12', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Knlwi e (~o6', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '13', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': '~goc4|', 'match_confidence': '0.6667', 'match_status': 'needs_verification', 'match_options': '{"kind": "closest_guesses", "candidates": [{"form": "Syrup", "score": 0.6667, "r'}
+{'pm_id': '14', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'SGel ccl Kvwg 0-4-00', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '15', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': '0-Ait 60 k F', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '16', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Onle w & week Kvoedte', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '17', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Kmogn: Kt', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '18', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Xzod4', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '19', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Fxllext trrqual moxtorird', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '20', 'prescription_id': '2', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Consullant General Medone', 'match_confidence': '0.5714', 'match_status': 'needs_verification', 'match_options': '{"kind": "closest_guesses", "candidates": [{"form": "Tablet", "score": 0.5714, "'}
+Price_Comparison rows: 0
+
+=== prescription 1 2026-10-20 19:22:49 status: processed type: None
+image: C:\PharmaCompare\backend\uploads\prescriptions\1\c59a95a81ef540bca9137311e9905ef6.jpeg exists: True
+OCR conf: 0.45
+OCR text:
+MEDICAL ADVISE :
+Ja: _JrT 45;
+Knlwi e (~o6
+~goc4|
+SGel ccl Kvwg 0-4-00
+30
+0-Ait 60 k F
+Onle w & week Kvoedte
+Kmogn: Kt
+Xzod4
+Pm D
+7 K48
+Fxllext trrqual moxtorird
+SignalRie € Riekeen ASES Patil MD
+Consullant General Medone
+Signature of KMC Superintendent of Regn: No: 91823
+SBMJ Hospital 
+Prescription_Medicines rows: 10
+{'pm_id': '1', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Ja: _JrT 45;', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '2', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Knlwi e (~o6', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '3', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': '~goc4|', 'match_confidence': '0.6667', 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '4', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'SGel ccl Kvwg 0-4-00', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '5', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': '0-Ait 60 k F', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '6', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Onle w & week Kvoedte', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '7', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Kmogn: Kt', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '8', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Xzod4', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '9', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Fxllext trrqual moxtorird', 'match_confidence': None, 'match_status': 'needs_verification', 'match_options': None}
+{'pm_id': '10', 'prescription_id': '1', 'medicine_id': None, 'dosage': None, 'frequency': None, 'duration': None, 'raw_text': 'Consullant General Medone', 'match_confidence': '0.5714', 'match_status': 'needs_verification', 'match_options': None}
+Price_Comparison rows: 0
+
+System_Logs (last 15):
+
+EasyOCR model dir: C:\Users\Pramod S D\.EasyOCR\model ['craft_mlt_25k.pth', 'english_g2.pth']
+
+search test 'Dolo 650': [{'medicine_id': 15544, 'medicine_name': 'Aeldolo 650mg Tablet', 'price': Decimal('18.00')}, {'medicine_id': 58235, 'medicine_name': 'Dolo 650 Tablet', 'price': Decimal('34.27')}, {'medicine_id': 132584, 'medicine_name': 'Loremdolo 650mg Tablet', 'price': Decimal('30.00')}]

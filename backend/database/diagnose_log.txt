@@ -1,0 +1,46 @@
+=== netstat 3306/3307 === 
+  TCP    0.0.0.0:3306           0.0.0.0:0              LISTENING       5700
+  TCP    0.0.0.0:33060          0.0.0.0:0              LISTENING       5700
+  TCP    [::]:3306              [::]:0                 LISTENING       5700
+  TCP    [::]:33060             [::]:0                 LISTENING       5700
+=== mysqld processes === 
+'wmic' is not recognized as an internal or external command,
+operable program or batch file.
+=== services === 
+SERVICE_NAME: MySQL80
+DISPLAY_NAME: MySQL80
+[SC] QueryServiceConfig SUCCESS
+
+SERVICE_NAME: MySQL80
+        TYPE               : 10  WIN32_OWN_PROCESS 
+        START_TYPE         : 2   AUTO_START
+        ERROR_CONTROL      : 1   NORMAL
+        BINARY_PATH_NAME   : "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysqld.exe" --defaults-file="C:\ProgramData\MySQL\MySQL Server 8.0\my.ini" MySQL80
+        LOAD_ORDER_GROUP   : 
+        TAG                : 0
+        DISPLAY_NAME       : MySQL80
+        DEPENDENCIES       : 
+        SERVICE_START_NAME : NT AUTHORITY\NetworkService
+
+SERVICE_NAME: MySQL80 
+        TYPE               : 10  WIN32_OWN_PROCESS  
+        STATE              : 4  RUNNING 
+                                (STOPPABLE, PAUSABLE, ACCEPTS_SHUTDOWN)
+        WIN32_EXIT_CODE    : 0  (0x0)
+        SERVICE_EXIT_CODE  : 0  (0x0)
+        CHECKPOINT         : 0x0
+        WAIT_HINT          : 0x0
+=== ProgramData my.ini === 
+# In this file, you can use all long options that the program supports.
+# If you want to know the options a program supports, start the program
+port=3306
+# The next three options are mutually exclusive to SERVER_PORT below.
+# The TCP/IP Port the MySQL Server will listen on
+port=3306
+datadir=C:/ProgramData/MySQL/MySQL Server 8.0\Data
+# Modes affect the SQL syntax MySQL supports and the data validation checks it performs. This 
+# This variable is used to limit the effect of data import and export operations, such as 
+# Use this option if you have a MySQL server with InnoDB support enabled
+# The TCP/IP Port the MySQL Server X Protocol will listen on.
+mysqlx_port=33060
+=== done === 

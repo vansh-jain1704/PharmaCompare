@@ -1,0 +1,25 @@
+OCR_PROVIDER: auto | vision key set: True | gemini key set: False | DB_PORT: 3307
+provider used: cloud | confidence: 0.7703 | readable: True
+---- OCR text ----
+MEDICAL ADVISE :
+सुबह खाने बाद
+T Lincont 100
+x30dys
+T shel cal soong 0-1-0
+730
+Tap D - risl 60 k
+Once in a week f Sweets
+T. Linogen . XT
+X 30d
+T. pan - D 100
+X - 7 dys
+#xillary temperature monitoring
+Signath Prashanth Mreated Dobe S Patil , MD
+Signature Consultant KMC of Superintendent Regn General . No : Medicine 91823 of
+SBMJ Hospital
+---- matching ----
+'T Lincont 100'                               -> needs_verification   Lincer 100mg Tablet 
+'T shel cal soong 0-1-0'                      -> needs_verification   Sheltral 400 Tablet 
+'Tap D - risl 60 k'                           -> needs_verification    
+'T. Linogen . XT'                             -> needs_verification   Linox XT Tablet 
+'T. pan - D 100'                              -> needs_verification   Pan-D Capsule PR 
